@@ -6,20 +6,31 @@ namespace Ticketly.Api.Controllers;
 [Route("[controller]")]
 public class WeatherForecastController : ControllerBase
 {
-    private static readonly string[] Summaries =
-    [
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    ];
-
     [HttpGet(Name = "GetWeatherForecast")]
     public IEnumerable<WeatherForecast> Get()
     {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        return Enumerable.Range(1, 5).Select(index => 
         {
-            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+            DateOnly date = DateOnly.FromDateTime(DateTime.Now.AddDays(index));
+            int temperatureC = Random.Shared.Next(-20, 55);
+            string summary = GetSummaryBasedOnTemperature(temperatureC);
+
+            return new WeatherForecast {
+                Date = date,
+                TemperatureC = temperatureC,
+                Summary = summary
+            };
         })
         .ToArray();
+    }
+
+    private static string GetSummaryBasedOnTemperature(int temperatureC) {
+        switch (temperatureC) {
+            case < 0: return "Freezing";
+            case < 10: return "Chilly";
+            case < 20: return "Mild";
+            case < 30: return "Warm";
+            case >= 30: return "Hot";
+        }
     }
 }
