@@ -106,9 +106,15 @@
 - User 1 -> many Booking
 - Booking 1 -> many BookingSeats
 - Seat 1 -> many BookingSeats
+- Bookings ↔ Seats: many-to-many via BookingSeats
+- Events ↔ Sections: many-to-many via EventSectionPrices
 
 
-
+## Rule 8: no double booking
+A seat is sold for an event when a BookingSeats row exists for (EventId, SeatId).
+The unique constraint on these two columns makes the database reject a second
+booking of the same seat for the same event, even when two requests arrive at
+the same time.
 
 
 
