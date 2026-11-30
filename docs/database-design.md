@@ -17,9 +17,8 @@
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Section    |text      |required       |
 |Row        |text      |required       |
-|Number     |text      |required       |
+|Number     |integer      |required       |
 |SectionId    |integer     |FK + Section.Id  |
 
 //A section needs to be a real thing with an Id. So sections get their own table, and seats belong to a section
@@ -51,7 +50,7 @@
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Price      |numeric     |required       |
+|Price      |numeric(10,2)     |required       |
 |EventId    |integer     |FK + Event.Id  |
 |SectionId  |integer     |FK + Section.Id  |
 
@@ -63,7 +62,7 @@
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
 |Name       |text        |required       |
-|Email      |text        |unique         |
+|Email      |text        |required, unique         |
 |PasswordHash   |text    |required       |
 
 //A booking has a status: Pending (seats held for 10 minutes), Confirmed or Cancelled, plus when it was created.
@@ -88,7 +87,7 @@
 |BookingId  |integer     |FK + Booking.Id|
 |SeatId     |integer     |FK + Seat.Id   |
 |EventID    |integer     |FK + Event.Id  |
-|Price      |numeric     |required       |
+|Price      |numeric(10,2)     |required       |
 
 
 ## Constraints
