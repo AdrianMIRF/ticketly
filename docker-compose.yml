@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: ticketly-db
+    environment:
+      POSTGRES_DB: ticketly
+      POSTGRES_USER: ticketly
+      POSTGRES_PASSWORD: ticketly_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ticketly-db-data:/var/lib/postgresql/data
+
+volumes:
+  ticketly-db-data:
