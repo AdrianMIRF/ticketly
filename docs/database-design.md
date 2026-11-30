@@ -1,87 +1,112 @@
 //A venue (concert hall, theatre) has a name, a city and an address.
-class Venue {int Id; string Name; string City; string Address}
+//class Venue {int Id; string Name; string City; string Address}
 
 ## Venue
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Name       |string      |required       |
-|City       |string      |required       |
-|Address    |string      |required       |
+|Name       |text      |required       |
+|City       |text      |required       |
+|Address    |text      |required       |
 
 
-//A venue has seats. Each seat has a section, a row and a number (for example Balcony, row C, seat 12). The same seat can't exist twice in the same venue.
-class Seat {int Id; string Section; int Row; int Number; int Price; int SeatId}
+//A venue has seats. Each seat has a section, a row and a number (for example Balcony, row C, seat 12). The same seat can't exist //twice in the same venue.
+//class Seat {int Id; string Section; int Row; int Number; int Price; int VenueId}
 
 ## Seat
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Section    |string      |required       |
-|Row        |string      |required       |
-|Number     |string      |required       |
-|Price      |integer     |FK + Prices.Price|
-|SeatId     |integer     |FK + Venue.Id  |
+|Section    |text      |required       |
+|Row        |text      |required       |
+|Number     |text      |required       |
+|SectionId    |integer     |FK + Section.Id  |
 
-//An event (concert, play) takes place at one venue, at a specific date and time. It has a name and a description. A venue hosts many events over time.
-class Event {int Id; string Venue; string Name; string Description; string Date; int EventId; int PricePerSeat}
+//A section needs to be a real thing with an Id. So sections get their own table, and seats belong to a section
+
+## Section
+|Column     |Type        |Notes          |
+|-----------|------------|---------------|
+|Id         |integer     |PK             |
+|VenueId    |integer     |FK + Venue.Id  |
+|Name       |text        |required       |
+
+//An event (concert, play) takes place at one venue, at a specific date and time. It has a name and a description. A venue hosts //many events over time.
+//class Event {int Id; string Name; string Description; string Date; int EventId; int PricePerSeat}
 
 ## Event
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Venue      |string      |required       |
-|Name       |string      |required       |
-|Description|string      |required       |
-|Date       |string      |required       |
-|EventId    |integer     |FK + Venue.Id  |
-|PricePerSeat|integer    |required       |
+|Name       |text      |required       |
+|Description|text      |required       |
+|Date       |timestamptz      |required       |
+|VenueId    |integer     |FK + Venue.Id  |
 
 
 //Prices are set per event. The same seat can cost different amounts at different events.
-class Price {int Id; int Price; string EventId}
+//class Price {int Id; int Price; string EventId}
 
-## Prices
+## EventSectionPrices
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Price      |integer     |FK + Event.PricePerSeat|
+|Price      |numeric     |required       |
 |EventId    |integer     |FK + Event.Id  |
+|SectionId  |integer     |FK + Section.Id  |
 
 //A user has a name, an email (unique) and a password (stored securely, never as plain text).
-class User {int Id; string Name; string Email; string Password}
+//class User {int Id; string Name; string Email; string Password}
 
 ## User
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Name       |string      |required       |
-|Email      |string      |required       |
-|Password   |string      |required       |
+|Name       |text        |required       |
+|Email      |text        |unique         |
+|PasswordHash   |text    |required       |
 
 //A booking has a status: Pending (seats held for 10 minutes), Confirmed or Cancelled, plus when it was created.
 //A user makes a booking for an event. One booking can contain several seats.
-class Booking {int Id; string Status; string CreatedDate; int UserID; int EventID}
+//class Booking {int Id; string Status; string CreatedDate; int UserID; int EventID}
 
 ## Booking
 |Column     |Type        |Notes          |
 |-----------|------------|---------------|
 |Id         |integer     |PK             |
-|Status     |string      |required       |
-|CreatedDate|string      |required       |
+|Status     |text      |required       |
+|CreatedAt  |timestamptz      |required       |
 |UserID     |integer     |FK + User.Id   |
 |EventID    |integer     |FK + Event.Id  |
 
+//One booking has many seats, and one seat appears in many bookings over time (different events). A column can hold only one //value, so you add a junction table where each row means "this seat is in this booking"
+
+## BookingSeats
+|Column     |Type        |Notes          |
+|-----------|------------|---------------|
+|Id         |integer     |PK             |
+|BookingId  |integer     |FK + Booking.Id|
+|SeatId     |integer     |FK + Seat.Id   |
+|EventID    |integer     |FK + Event.Id  |
+|Price      |numeric     |required       |
 
 
+## Constraints
+- Seats: unique (SectionId, Row, Number). The same seat can't exist twice in a section.
+- BookingSeats: unique (EventId, SeatId). A seat can be sold only once per event.
+- Users: unique (Email).
 
-
-
-
-
-
-
-
+## Relationships
+- Venue 1 → many Sections
+- Section 1 → many Seats
+- Venue 1 → many Events
+- Event 1 -> many EventSectionPrices
+- Event 1 -> many Booking
+- Event 1 -> many BookingSeats
+- Section 1 -> many EventSectionPrices
+- User 1 -> many Booking
+- Booking 1 -> many BookingSeats
+- Seat 1 -> many BookingSeats
 
 
 
