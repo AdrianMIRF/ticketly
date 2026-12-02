@@ -20,5 +20,11 @@ public class TicketlyDbContext : DbContext
         modelBuilder.Entity<Seat>()
             .HasIndex(s => new { s.SectionId, s.Row, s.Number })
             .IsUnique();
+        modelBuilder.Entity<BookingSeat>()
+            .HasIndex(s => new { s.EventID, s.SeatID})
+            .IsUnique();
+        modelBuilder.Entity<User>()
+            .HasIndex(s => new { s.Email })
+            .IsUnique();
     }
 }
