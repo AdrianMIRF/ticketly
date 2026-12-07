@@ -10,7 +10,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<TicketlyDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Ticketly")));
+    options
+    .UseNpgsql(builder.Configuration.GetConnectionString("Ticketly"))
+    .UseSeeding((context, _) => DbSeeder.Seed((TicketlyDbContext)context)));
 
 var app = builder.Build();
 

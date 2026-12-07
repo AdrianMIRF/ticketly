@@ -20,7 +20,7 @@ So we have a seat location: Section 2, row F, number 11
 3. For Cinema total seats 500, total sections 5, each section has 100 seats, each section has 5 rows so each row has 20 seats.
 Each section is numbered from 1 to 5.
 Each row is numbered from 1 to 5.
-Each seat is numbered from 2 to 20
+Each seat is numbered from 1 to 20
 So we have a seat location: Section 5, row 2, number 15
 
 Events:
